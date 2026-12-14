@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminPrestasiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\LaporanController;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 // Halaman guest
 Route::get('/', [LaporanController::class, 'beranda'])->name('home');
+Route::get('/qr/{id}', [LaporanController::class, 'qr'])->name('qr');
 
 // Laravel 10 mengirim pengguna yang sudah login ke /home
 Route::redirect('/home', '/dashboard');
@@ -38,6 +40,10 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/publikasi', [LaporanController::class, 'publikasi'])->name('publikasi.index');
     Route::put('/publikasi/{id}', [LaporanController::class, 'ubahPublikasi'])->name('publikasi.update');
+
+    Route::resource('prestasi', AdminPrestasiController::class)
+        ->except('show')
+        ->parameters(['prestasi' => 'id']);
 
     foreach (['kategori' => KategoriController::class, 'tingkat' => TingkatController::class] as $url => $controller) {
         Route::get("/$url", [$controller, 'index'])->name("$url.index");
@@ -76,9 +82,10 @@ Route::middleware(['auth', 'role:dosen'])->prefix('dosen')->name('dosen.')->grou
         Route::delete('/riwayat/{id}', 'destroy')->name('destroy');
     });
 });
-// Admin mengelola data prestasi
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::resource('prestasi', \App\Http\Controllers\AdminPrestasiController::class)
-        ->except('show')
-        ->parameters(['prestasi' => 'id']);
+// Pendaftaran mahasiswa
+Route::middleware('guest')->group(function () {
+    Route::get('/daftar', [\App\Http\Controllers\DaftarController::class, 'form'])->name('daftar');
+    Route::post('/daftar', [\App\Http\Controllers\DaftarController::class, 'store'])->middleware('throttle:5,1');
 });
+Route::put('/admin/akun/{id}/setujui', [\App\Http\Controllers\DaftarController::class, 'setujui'])
+    ->middleware(['auth', 'role:admin'])->name('admin.akun.setujui');

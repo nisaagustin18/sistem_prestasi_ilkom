@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Kategori;
 use App\Models\Prestasi;
 use App\Models\Tingkat;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class LaporanController extends Controller
 {
@@ -15,6 +17,31 @@ class LaporanController extends Controller
         $data = $this->disetujui($request)->where('dipublikasikan', true)->get();
 
         return view('home', ['prestasi' => $data] + $this->pilihan());
+    }
+
+    // API eksternal: gambar QR dibuat oleh api.qrserver.com
+    public function qr(int $id)
+    {
+        $p = Prestasi::with('mahasiswa.user')
+            ->where('status', 'disetujui')
+            ->where('dipublikasikan', true)
+            ->findOrFail($id);
+
+        $teks = "TERVERIFIKASI\n{$p->mahasiswa->user->name}\n{$p->nama_prestasi}\n{$p->nama_kegiatan}";
+
+        try {
+            $respon = Http::timeout(10)->get('https://api.qrserver.com/v1/create-qr-code/', [
+                'size' => '300x300',
+                'margin' => 10,
+                'data' => $teks,
+            ]);
+        } catch (ConnectionException $e) {
+            abort(503, 'Layanan QR tidak bisa dihubungi. Cek koneksi internet.');
+        }
+
+        abort_unless($respon->successful(), 503, 'Layanan QR sedang bermasalah.');
+
+        return response($respon->body())->header('Content-Type', 'image/png');
     }
 
     // Rekapitulasi untuk admin dan dosen

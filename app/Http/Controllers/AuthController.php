@@ -19,8 +19,9 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
-        if (! Auth::attempt($data)) {
-            return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
+        // akun yang belum disetujui admin (aktif = false) tidak bisa masuk
+        if (! Auth::attempt($data + ['aktif' => true])) {
+            return back()->withErrors(['email' => 'Email/password salah, atau akun belum disetujui admin.'])->onlyInput('email');
         }
 
         $request->session()->regenerate(); // cegah pencurian sesi

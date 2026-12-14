@@ -15,12 +15,15 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create(['name' => 'Admin Prodi', 'email' => 'admin@contoh.test', 'password' => 'password', 'role' => 'admin']);
+        User::create(['name' => 'Admin Prodi', 'email' => 'adminprodi@gmail.com', 'password' => 'password', 'role' => 'admin']);
 
-        $userDosen = User::create(['name' => 'Dosen Contoh', 'email' => 'dosen@contoh.test', 'password' => 'password', 'role' => 'dosen']);
-        Dosen::create(['user_id' => $userDosen->id, 'nip' => '000000000000000001', 'prodi' => 'Pendidikan Ilmu Komputer']);
+        $userDosen = User::create(['name' => 'Dosen', 'email' => 'dosenpilkom@gmail.com', 'password' => 'password', 'role' => 'dosen']);
+        Dosen::create(['user_id' => $userDosen->id, 'nip' => '23567524521', 'prodi' => 'Pendidikan Ilmu Komputer']);
+        
+        $userDosen = User::create(['name' => 'Dosen', 'email' => 'dosenilkom@gmail.com', 'password' => 'password', 'role' => 'dosen']);
+        Dosen::create(['user_id' => $userDosen->id, 'nip' => '1156758921', 'prodi' => 'Ilmu Komputer']);
 
-        $userMhs = User::create(['name' => 'Mahasiswa Contoh', 'email' => 'mahasiswa@contoh.test', 'password' => 'password', 'role' => 'mahasiswa']);
+        $userMhs = User::create(['name' => 'Mahasiswa Contoh', 'email' => 'mahasiswa@gmail.com', 'password' => 'password', 'role' => 'mahasiswa']);
         $mhs = Mahasiswa::create(['user_id' => $userMhs->id, 'nim' => '0000001', 'angkatan' => 2025, 'prodi' => 'Pendidikan Ilmu Komputer']);
 
         foreach (['Akademik', 'Nonakademik', 'Olahraga', 'Seni', 'Lainnya'] as $nama) {

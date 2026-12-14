@@ -27,6 +27,13 @@
                         @if ($role === 'dosen') <td>{{ $u->dosen?->nip }}</td> @endif
                         @if ($role !== 'admin') <td>{{ $u->$role?->prodi }}</td> @endif
                         <td class="d-flex gap-2">
+                            @if ($role === 'mahasiswa' && ! $u->aktif)
+                                <form method="POST" action="{{ route('admin.akun.setujui', $u->id) }}">
+                                    @csrf
+                                    @method('PUT')
+                                    <button class="btn btn-sm btn-success">Setujui</button>
+                                </form>
+                            @endif
                             <a class="btn btn-sm btn-outline-primary" href="{{ route('admin.pengguna.edit', [$role, $u->id]) }}">Ubah</a>
                             <form method="POST" action="{{ route('admin.pengguna.destroy', [$role, $u->id]) }}" onsubmit="return confirm('Hapus akun ini beserta datanya?')">
                                 @csrf
@@ -41,4 +48,4 @@
             </tbody>
         </table>
     </div>
-@endsection
+@endsection 

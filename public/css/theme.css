@@ -1,0 +1,627 @@
+/* =====================================================================
+   Sistem Informasi Prestasi Mahasiswa — Ilmu Komputer UPI
+   Tema "Formal Kampus" : putih dominan, biru navy, aksen kuning emas
+   ===================================================================== */
+
+:root {
+    --nav-900: #0B1F3A;
+    --nav-800: #12305C;
+    --nav-700: #1B4380;
+    --nav-100: #E8EDF6;
+    --ink: #1C2B3A;
+    --ink-soft: #5B6B7E;
+    --line: #E2E8F1;
+    --bg: #F3F5F9;
+    --gold: #C99B2E;
+    --gold-bright: #F2C14E;
+    --gold-soft: #FFF8E7;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Navbar ---------- */
+.app-navbar {
+    background: linear-gradient(135deg, var(--nav-900) 0%, var(--nav-800) 100%);
+    border-bottom: 3px solid var(--gold);
+    padding: 0.65rem 0;
+}
+
+.app-navbar .navbar-brand {
+    gap: 0.65rem;
+    color: #fff;
+}
+
+.brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color: var(--nav-900);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-shadow: 0 2px 8px rgba(201, 155, 46, 0.45);
+}
+
+.brand-badge svg {
+    width: 20px;
+    height: 20px;
+}
+
+.app-navbar .navbar-brand strong {
+    font-size: 1.02rem;
+    letter-spacing: 0.01em;
+}
+
+.app-navbar .navbar-brand small {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 0.3rem 0.8rem 0.3rem 0.35rem;
+    border-radius: 999px;
+    color: #fff;
+}
+
+.user-chip .ava {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    color: var(--nav-900);
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+}
+
+.user-chip .nama {
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.user-chip .peran {
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.1;
+    text-transform: capitalize;
+}
+
+.app-navbar .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding-inline: 0.9rem;
+}
+
+.app-navbar .btn-light {
+    background: var(--gold-bright);
+    border-color: var(--gold-bright);
+    color: var(--nav-900);
+    font-weight: 700;
+    border-radius: 999px;
+    padding-inline: 1rem;
+}
+
+.app-navbar .btn-light:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--nav-900);
+}
+
+/* ---------- Menu navigasi ---------- */
+.app-menu {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 0.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    box-shadow: 0 1px 3px rgba(16, 42, 83, 0.06);
+}
+
+.app-menu-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+.app-menu-link svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+}
+
+.app-menu-link:hover {
+    background: var(--nav-100);
+    color: var(--nav-800);
+}
+
+.app-menu-link.aktif {
+    background: var(--nav-800);
+    color: #fff;
+}
+
+.app-main {
+    flex: 1;
+    padding-top: 1.5rem !important;
+    padding-bottom: 2.5rem !important;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+    border-top: 1px solid var(--line);
+    background: #fff;
+    padding: 1.1rem 0;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.app-footer strong {
+    color: var(--nav-800);
+}
+
+.app-footer .emas {
+    color: var(--gold);
+}
+
+/* ---------- Kartu ---------- */
+.card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(16, 42, 83, 0.07);
+}
+
+.card-header {
+    background: #F7F9FC;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+    color: var(--nav-800);
+}
+
+/* ---------- Tabel ---------- */
+.table-responsive {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(16, 42, 83, 0.06);
+}
+
+.table {
+    --bs-table-striped-bg: #F7F9FC;
+    margin: 0;
+    border-color: var(--line);
+}
+
+.table thead th {
+    background: var(--nav-800);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.8rem 1rem;
+    border: 0;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 0.8rem 1rem;
+    border-color: var(--line);
+    vertical-align: middle;
+    font-size: 0.92rem;
+}
+
+.table tbody tr:hover > * {
+    background: #F2F6FD;
+    box-shadow: none;
+    --bs-table-accent-bg: transparent;
+}
+
+.table a {
+    color: var(--nav-700);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.table a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    padding-inline: 1rem;
+}
+
+.btn-primary {
+    background: var(--nav-800);
+    border-color: var(--nav-800);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background: var(--nav-700);
+    border-color: var(--nav-700);
+}
+
+.btn-primary:active {
+    background: var(--nav-900) !important;
+    border-color: var(--nav-900) !important;
+}
+
+.btn-outline-primary {
+    color: var(--nav-800);
+    border-color: #B9C6DC;
+}
+
+.btn-outline-primary:hover {
+    background: var(--nav-800);
+    border-color: var(--nav-800);
+}
+
+.btn-light {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+
+.btn-light:hover {
+    background: var(--nav-100);
+    border-color: #B9C6DC;
+    color: var(--nav-800);
+}
+
+.btn-success {
+    background: #1E7A46;
+    border-color: #1E7A46;
+}
+
+.btn-success:hover, .btn-success:focus {
+    background: #166038;
+    border-color: #166038;
+}
+
+.btn-warning {
+    background: var(--gold-bright);
+    border-color: var(--gold-bright);
+    color: #3A2B00;
+}
+
+.btn-warning:hover, .btn-warning:focus {
+    background: #E5B034;
+    border-color: #E5B034;
+    color: #3A2B00;
+}
+
+.btn:focus-visible {
+    box-shadow: 0 0 0 0.2rem rgba(27, 67, 128, 0.25);
+}
+
+/* ---------- Form ---------- */
+.form-label {
+    font-weight: 600;
+    font-size: 0.86rem;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+}
+
+.form-control, .form-select {
+    border: 1px solid #D8DFEA;
+    border-radius: 8px;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.92rem;
+    color: var(--ink);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--nav-700);
+    box-shadow: 0 0 0 0.2rem rgba(27, 67, 128, 0.12);
+}
+
+.input-group-text {
+    background: #F7F9FC;
+    border-color: #D8DFEA;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+}
+
+/* ---------- Alert ---------- */
+.alert {
+    border-radius: 10px;
+    border: 1px solid transparent;
+    padding: 0.8rem 1rem;
+    font-size: 0.92rem;
+}
+
+.alert-danger {
+    background: #FDF0EF;
+    border-color: #F3CDC8;
+    border-left: 4px solid #C0392B;
+    color: #8A1C1C;
+}
+
+.alert-success {
+    background: #EDF7F0;
+    border-color: #C9E5D2;
+    border-left: 4px solid #1E7A46;
+    color: #155D35;
+}
+
+/* ---------- List group ---------- */
+.list-group {
+    border-radius: 12px;
+}
+
+.list-group-item {
+    border-color: var(--line);
+}
+
+.list-group-flush .list-group-item {
+    padding: 0.7rem 1rem;
+}
+
+/* ---------- Angka dashboard ---------- */
+.display-6 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--nav-800);
+}
+
+.text-primary {
+    color: var(--nav-700) !important;
+}
+
+/* ---------- Lencana status ---------- */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.status-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-badge.wait {
+    background: #FFF6E5;
+    color: #8A5B00;
+}
+
+.status-badge.wait::before {
+    background: #E9A700;
+}
+
+.status-badge.ok {
+    background: #EAF6EF;
+    color: #1E6B43;
+}
+
+.status-badge.ok::before {
+    background: #22A05B;
+}
+
+.status-badge.fix {
+    background: #FDEEEA;
+    color: #A2361D;
+}
+
+.status-badge.fix::before {
+    background: #D35400;
+}
+
+.status-badge.mute {
+    background: #EEF1F6;
+    color: #5B6B7E;
+}
+
+.status-badge.mute::before {
+    background: #8593A6;
+}
+
+/* ---------- Halaman login ---------- */
+.login-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(1100px 500px at 85% -10%, rgba(201, 155, 46, 0.16), transparent 60%),
+        radial-gradient(900px 480px at -10% 110%, rgba(18, 48, 92, 0.14), transparent 60%),
+        var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px -18px rgba(11, 31, 58, 0.35);
+}
+
+.login-top {
+    background: linear-gradient(135deg, var(--nav-900) 0%, var(--nav-800) 100%);
+    border-bottom: 3px solid var(--gold);
+    color: #fff;
+    text-align: center;
+    padding: 2rem 2rem 1.6rem;
+}
+
+.login-top .brand-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+}
+
+.login-top .brand-badge svg {
+    width: 28px;
+    height: 28px;
+}
+
+.login-top h1 {
+    color: #fff;
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 0.9rem 0 0.3rem;
+}
+
+.login-top p {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.83rem;
+    margin: 0;
+}
+
+.login-body {
+    padding: 1.8rem 2rem 2rem;
+}
+
+.input-ico {
+    position: relative;
+}
+
+.input-ico .ico {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-soft);
+    pointer-events: none;
+    display: inline-flex;
+}
+
+.input-ico .ico svg {
+    width: 16px;
+    height: 16px;
+}
+
+.input-ico .form-control {
+    padding-left: 2.6rem;
+}
+
+.input-ico.pw .form-control {
+    padding-right: 2.8rem;
+}
+
+.eye-btn {
+    position: absolute;
+    right: 0.55rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    padding: 0.3rem;
+    border-radius: 7px;
+    line-height: 0;
+}
+
+.eye-btn:hover {
+    background: var(--nav-100);
+    color: var(--nav-800);
+}
+
+.eye-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.btn-login {
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--nav-800), var(--nav-900));
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.72rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-login svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-login:hover {
+    background: var(--nav-700);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -8px rgba(11, 31, 58, 0.55);
+    color: #fff;
+}
+
+.login-foot {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.76rem;
+    margin: 1.3rem 0 0;
+}
+
+/* ---------- Cetak ---------- */
+@media print {
+    body {
+        background: #fff;
+    }
+    .app-menu, .app-navbar, .app-footer, .d-print-none {
+        display: none !important;
+    }
+    .table-responsive {
+        border: 1px solid #ccc;
+        box-shadow: none;
+    }
+    .table thead th {
+        background: #eee !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
