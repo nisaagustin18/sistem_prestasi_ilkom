@@ -22,16 +22,39 @@
             --teks: #49343C;
         }
 
+        /* BACKGROUND GEDUNG FPMIPA UPI */
         body.login-page {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: var(--latar) !important;
+            min-height: 100vh;
+            margin: 0;
+
+            background-image:
+                linear-gradient(
+                    120deg,
+                    rgba(255, 240, 245, 0.65),
+                    rgba(248, 218, 228, 0.65)
+                ),
+                url('/images/fpmipa-upi.jpg') !important;
+
+            background-size: cover !important;
+            background-position: center center !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
         }
 
         .login-card {
+            width: 100%;
+            max-width: 485px;
             background: white !important;
             border: 1px solid #F0DDE2 !important;
             border-radius: 22px !important;
-            box-shadow: 0 15px 40px rgba(118, 36, 61, .10) !important;
+            box-shadow: 0 15px 40px rgba(118, 36, 61, .15) !important;
             overflow: hidden;
         }
 
@@ -39,29 +62,49 @@
             background: linear-gradient(120deg, #76243D, #A83250) !important;
             border-bottom: 4px solid #F0CED8 !important;
             color: white !important;
+            text-align: center;
+            padding: 32px 25px 25px;
         }
 
         .login-top h1 {
             color: white !important;
+            font-size: 20px;
+            font-weight: 800;
+            margin: 15px 0 5px;
         }
 
         .login-top p {
             color: #F9E8ED !important;
+            font-size: 14px;
+            margin-bottom: 0;
         }
 
         .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
             background: #F0CED8 !important;
             color: #76243D !important;
             border: 1px solid rgba(255,255,255,.4);
         }
 
+        .brand-badge svg {
+            width: 28px;
+            height: 28px;
+        }
+
         .login-body {
             background: white !important;
+            padding: 30px 36px;
         }
 
         .login-body .form-label {
             color: #49343C !important;
             font-weight: 600;
+            font-size: 14px;
         }
 
         .login-body .form-control {
@@ -69,6 +112,8 @@
             border: 1px solid #EBD5DC !important;
             color: #49343C !important;
             border-radius: 10px;
+            min-height: 46px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         .login-body .form-control:focus {
@@ -81,6 +126,12 @@
             color: #A83250 !important;
         }
 
+        .login-body .ico svg,
+        .eye-btn svg {
+            width: 19px;
+            height: 19px;
+        }
+
         .eye-btn {
             color: #A83250 !important;
         }
@@ -90,6 +141,8 @@
         }
 
         .btn-login {
+            width: 100%;
+            min-height: 48px;
             background: linear-gradient(110deg, #A83250, #76243D) !important;
             border: none !important;
             color: white !important;
@@ -97,6 +150,13 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 700;
             transition: .2s;
+        }
+
+        .btn-login svg {
+            width: 18px;
+            height: 18px;
+            vertical-align: middle;
+            margin-left: 5px;
         }
 
         .btn-login:hover {
@@ -107,20 +167,52 @@
 
         .login-foot {
             color: #8C747D !important;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 25px;
+            margin-bottom: 0;
         }
 
         .login-page a {
             color: #A83250 !important;
+            font-weight: 600;
+            text-decoration: none;
         }
 
         .login-page a:hover {
             color: #76243D !important;
+            text-decoration: underline;
         }
 
         .login-body .alert-danger {
             background: #FFF0F3;
             color: #A83250;
             border: 1px solid #F0CED8;
+        }
+
+        .login-register {
+            text-align: center;
+            margin-top: 12px;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 576px) {
+            body.login-page {
+                padding: 25px 15px;
+                background-position: center;
+            }
+
+            .login-body {
+                padding: 25px 22px;
+            }
+
+            .login-top h1 {
+                font-size: 17px;
+            }
+
+            .login-top p {
+                font-size: 12px;
+            }
         }
     </style>
 </head>
@@ -188,7 +280,7 @@
                     </button>
                 </div>
 
-                <button class="btn-login">
+                <button type="submit" class="btn-login">
                     Masuk
                     {!! $svgIkon('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>') !!}
                 </button>
@@ -201,12 +293,12 @@
     </div>
 
     @if (session('sukses'))
-        <p style="text-align:center; color:#A83250">
+        <p style="text-align:center; color:#A83250; margin-top:10px;">
             {{ session('sukses') }}
         </p>
     @endif
 
-    <p style="text-align:center">
+    <p class="login-register">
         <a href="{{ route('daftar') }}">Belum punya akun? Daftar</a>
     </p>
 

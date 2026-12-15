@@ -18,6 +18,16 @@
             --latar: #FFF7F9;
             --teks: #49343C;
             --border: #F0DDE2;
+
+            /* tambahan */
+            --mar: #A83250;
+            --mar-tua: #76243D;
+            --pink: #FBE9EE;
+            --pink-2: #F0CED8;
+            --redup: #8A6F79;
+            --st-kuning: #B7791F; --st-kuning-bg: #FDF1D6;
+            --st-hijau: #2F855A;  --st-hijau-bg: #DFF3E6;
+            --st-merah: #C53030;  --st-merah-bg: #FDE0E0;
         }
 
         body {
@@ -30,6 +40,8 @@
             font-weight: 800;
             letter-spacing: -.03em;
         }
+
+        .text-muted { color: var(--redup) !important; }
 
         /* NAVBAR */
         .atas {
@@ -91,6 +103,9 @@
             color: #76243D;
         }
 
+        /* MENU HP: sidebar geser dari kiri */
+        .bar-hp, .tirai { display: none; }
+
         /* MAIN */
         main {
             min-height: 100vh;
@@ -149,6 +164,8 @@
             --bs-btn-border-color: #A83250;
             --bs-btn-hover-bg: #76243D;
             --bs-btn-hover-border-color: #76243D;
+            --bs-btn-active-bg: #76243D;
+            --bs-btn-active-border-color: #76243D;
         }
 
         .btn-outline-primary {
@@ -156,11 +173,23 @@
             --bs-btn-border-color: #DDA7B5;
             --bs-btn-hover-bg: #A83250;
             --bs-btn-hover-border-color: #A83250;
+            --bs-btn-active-bg: #A83250;
+            --bs-btn-active-border-color: #A83250;
         }
 
         .btn-light {
             color: #76243D;
         }
+
+        /* tombol ikon kecil (ubah / hapus) */
+        .btn-ikon {
+            width: 36px; height: 36px; padding: 0;
+            display: inline-grid; place-items: center;
+            border: 1px solid var(--pink-2); background: #fff; color: var(--mar);
+        }
+        .btn-ikon:hover { background: var(--pink); color: var(--mar-tua); }
+        .btn-ikon.bahaya { color: var(--st-merah); }
+        .btn-ikon.bahaya:hover { background: var(--st-merah-bg); }
 
         /* INPUT */
         .form-control,
@@ -240,7 +269,21 @@
             background: #F0CED8;
             color: #A83250;
             font-size: 1.3rem;
+            flex-shrink: 0;
         }
+
+        /* WARNA STATUS (dipakai di semua halaman) */
+        .lencana {
+            display: inline-flex; align-items: center; gap: .35rem;
+            padding: .25rem .7rem; border-radius: 2rem;
+            font-size: .8rem; font-weight: 700; white-space: nowrap;
+        }
+        .lencana-menunggu  { background: var(--st-kuning-bg); color: var(--st-kuning); }
+        .lencana-disetujui { background: var(--st-hijau-bg);  color: var(--st-hijau); }
+        .lencana-perbaikan { background: var(--st-merah-bg);  color: var(--st-merah); }
+        .ikon-menunggu  { background: var(--st-kuning-bg); color: var(--st-kuning); }
+        .ikon-disetujui { background: var(--st-hijau-bg);  color: var(--st-hijau); }
+        .ikon-perbaikan { background: var(--st-merah-bg);  color: var(--st-merah); }
 
         /* ALERT */
         .alert {
@@ -250,9 +293,25 @@
 
         @media (max-width: 767px) {
             .sidebar {
-                width: 100%;
-                min-height: auto;
+                position: fixed; z-index: 1040; top: 0; left: 0; bottom: 0;
+                min-height: 0; overflow-y: auto;
+                transform: translateX(-100%); transition: transform .25s;
             }
+
+            body.menu-buka .sidebar { transform: none; }
+
+            body.menu-buka .tirai {
+                display: block; position: fixed; inset: 0; z-index: 1035;
+                background: rgba(73, 52, 60, .45);
+            }
+
+            .bar-hp {
+                display: flex; align-items: center; gap: .75rem;
+                background: linear-gradient(100deg, #76243D, #A83250); color: #fff;
+                padding: .7rem 1rem; position: sticky; top: 0; z-index: 1030;
+            }
+
+            .bar-hp button { background: none; border: 0; color: #fff; font-size: 1.7rem; line-height: 1; padding: 0; }
 
             .hero {
                 padding: 1.5rem;
@@ -264,7 +323,7 @@
         }
 
         @media print {
-            .sidebar, .atas {
+            .sidebar, .atas, .bar-hp, .tirai {
                 display: none !important;
             }
 
@@ -306,6 +365,12 @@
         ]);
     @endphp
 
+    <div class="bar-hp">
+        <button type="button" aria-label="Buka menu" onclick="document.body.classList.add('menu-buka')"><i class="bi bi-list"></i></button>
+        <strong><i class="bi bi-trophy-fill"></i> Prestasi Ilmu Komputer</strong>
+    </div>
+    <div class="tirai" onclick="document.body.classList.remove('menu-buka')"></div>
+
     <div class="d-md-flex">
         <aside class="sidebar p-3 d-flex flex-column">
 
@@ -315,9 +380,11 @@
             </a>
 
             <nav class="menu d-flex flex-column gap-1">
-                @foreach ($menu as [$label, $ikon, $url])
+                @foreach ($menu as $i => [$label, $ikon, $url])
+                    {{-- Dashboard hanya aktif di halamannya sendiri --}}
+                    @php $aktif = $i === 0 ? url()->current() === $url : str_starts_with(url()->current(), $url); @endphp
                     <a href="{{ $url }}"
-                       class="{{ str_starts_with(url()->current(), $url) ? 'aktif' : '' }}">
+                       class="{{ $aktif ? 'aktif' : '' }}">
                         <i class="bi bi-{{ $ikon }}"></i>
                         {{ $label }}
                     </a>
@@ -367,18 +434,6 @@
 
 @endauth
 
-        @if (session('sukses'))
-            <div class="alert alert-success">
-                {{ session('sukses') }}
-            </div>
-        @endif
-
-        @if (session('gagal'))
-            <div class="alert alert-danger">
-                {{ session('gagal') }}
-            </div>
-        @endif
-
         @if ($errors->any() && ! request()->routeIs('login'))
             <div class="alert alert-danger">
                 @foreach ($errors->all() as $pesan)
@@ -394,6 +449,28 @@
 @auth
     </div>
 @endauth
+
+    {{-- Notifikasi: muncul sebentar lalu hilang sendiri --}}
+    @foreach (['sukses' => 'success', 'gagal' => 'danger'] as $kunci => $warna)
+        @if (session($kunci))
+            <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100">
+                <div class="toast align-items-center text-bg-{{ $warna }} border-0" role="alert" data-bs-delay="4500">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="bi bi-{{ $warna === 'success' ? 'check-circle' : 'exclamation-circle' }} me-1"></i>
+                            {{ session($kunci) }}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+                    </div>
+                </div>
+            </div>
+        @endif
+    @endforeach
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('.toast').forEach(t => bootstrap.Toast.getOrCreateInstance(t).show());
+    </script>
 
 </body>
 </html>
